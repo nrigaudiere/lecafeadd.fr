@@ -13,12 +13,16 @@ const seo = {
 ---
 
 <Layout {seo}>
+  <div class="about-page">
   <HeroSection>
     <div slot="text-container">
       <h1>{aboutDetails.title}</h1>
-      <p>
-        {aboutDetails.description}
-      </p>
+      <p>{aboutDetails.mission.intro}</p>
+      <ul class="mission-list">
+        {aboutDetails.mission.goals.map((goal) => (
+          <li class="list-disc" >{goal}</li>
+        ))}
+      </ul>
     </div>
     <picture slot="image-container">
       <img
@@ -29,28 +33,23 @@ const seo = {
     </picture>
   </HeroSection>
 
-  <TextSection narrow>
-    <h2>Notre historique</h2>
-    <Timeline items={aboutDetails.timelineItems} />
-  </TextSection>
-
   <ThreeColumnTextSection>
     <div slot="column-1-body">
-      <h2>{aboutDetails.associationCards[0].title}</h2>
+      <h3>{aboutDetails.associationCards[0].title}</h3>
       <p>{aboutDetails.associationCards[0].description}</p>
     </div>
     <div slot="column-2-body">
-      <h2>{aboutDetails.associationCards[1].title}</h2>
+      <h3>{aboutDetails.associationCards[1].title}</h3>
       <p>{aboutDetails.associationCards[1].description}</p>
     </div>
     <div slot="column-3-body">
-      <h2>{aboutDetails.associationCards[2].title}</h2>
+      <h3>{aboutDetails.associationCards[2].title}</h3>
       <p>{aboutDetails.associationCards[2].description}</p>
     </div>
   </ThreeColumnTextSection>
 
   <TextSection>
-    <h2>L’association en chiffres</h2>
+    <h2>L'association en chiffres</h2>
     <div class="stats stats-vertical md:stats-horizontal w-full">
       {
         aboutDetails.keyFigures.map((figure) => (
@@ -68,18 +67,26 @@ const seo = {
 
   <ThreeColumnTextSection>
     <div slot="column-1-body">
-      <h2>{aboutDetails.venueCards[0].title}</h2>
+      <h3>{aboutDetails.venueCards[0].title}</h3>
       <p>{aboutDetails.venueCards[0].description}</p>
     </div>
     <div slot="column-2-body">
-      <h2>{aboutDetails.venueCards[1].title}</h2>
+      <h3>{aboutDetails.venueCards[1].title}</h3>
       <p>{aboutDetails.venueCards[1].description}</p>
     </div>
     <div slot="column-3-body">
-      <h2>{aboutDetails.venueCards[2].title}</h2>
+      <h3>{aboutDetails.venueCards[2].title}</h3>
       <p>{aboutDetails.venueCards[2].description}</p>
     </div>
   </ThreeColumnTextSection>
+
+  <TextSection>
+    <h2 class="text-center">Notre historique</h2>
+  </TextSection>
+  <TextSection narrow>
+    <h2>Notre historique</h2>
+    <Timeline items={aboutDetails.timelineItems} />
+  </TextSection>
 
   <CtaCardSection
     background="var(--theme-surface-2)"
@@ -88,7 +95,7 @@ const seo = {
     <h2>Rejoignez-nous</h2>
     <p>
       Le café A D-D accueille les adhérents de toutes villes, toutes régions et
-      tous pays : adhérents à l’année (10 €) ou à la journée (1 €).
+      tous pays : adhérents à l'année (10 €) ou à la journée (1 €).
     </p>
     <Button href="/join">Adhérer à l'association</Button>
     <p>
@@ -98,3 +105,35 @@ const seo = {
     </p>
   </CtaCardSection>
 </Layout>
+
+<style>
+  .about-page {
+    --section-margin: 6rem;
+  }
+
+  .stats {
+    background-color: var(--theme-surface-1);
+    border-radius: var(--theme-shape-radius);
+    color: var(--theme-on-surface-1);
+  }
+
+  .stat-title,
+  .stat-value,
+  .stat-desc {
+    color: inherit;
+  }
+
+  .stat-title,
+  .stat-desc {
+    opacity: 0.7;
+  }
+
+  .mission-list {
+    margin: 0;
+    padding-left: 1.25rem;
+  }
+
+  .mission-list li + li {
+    margin-top: 0.5rem;
+  }
+</style>
