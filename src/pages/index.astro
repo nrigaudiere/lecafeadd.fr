@@ -29,11 +29,14 @@ const posts: MarkdownFile[] = Object.values(await import.meta.glob('./events/pos
 					<div class="feature-card__grid">
 						{
 							posts.map((p) => (
-								<FeatureCard
-									href={p.url}
-									title={p.frontmatter.title}
-									imgSrc={p.frontmatter.featuredImage}
-								/>
+								<div class="feature-card-wrapper">
+									<FeatureCard
+										href={p.url}
+										title={p.frontmatter.title}
+										imgSrc={p.frontmatter.featuredImage}
+									/>
+									<p class="feature-card-date">{dates.format(p.frontmatter.eventDate, 'DD MMMM YYYY')}</p>
+								</div>
 							))
 						}
 					</div>
@@ -61,5 +64,21 @@ const posts: MarkdownFile[] = Object.values(await import.meta.glob('./events/pos
 		.feature-card__grid {
 			grid-template-columns: 1fr;
 		}
+	}
+	.feature-card-wrapper {
+		position: relative;
+	}
+	.feature-card-date {
+		position: absolute;
+		bottom: 1rem;
+		left: 50%;
+		transform: translateX(-50%);
+		margin: 0;
+		font-style: italic;
+		color: var(--theme-on-surface-1);
+		background-color: rgba(0, 0, 0, 0.3);
+		padding: 0.25rem 0.5rem;
+		border-radius: 0.25rem;
+		font-size: 0.875rem;
 	}
 </style>
