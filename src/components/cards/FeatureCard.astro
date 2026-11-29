@@ -1,12 +1,12 @@
 ---
-import fs from "node:fs";
+import fs from 'node:fs'
 
-import { generics } from "data/generics";
-import { dates } from "@utils/dates";
+import { dates } from '@utils/dates'
+import { generics } from 'data/generics'
 
-const { href, imgSrc, title, eventDate } = Astro.props;
-const img = imgSrc.substring(0, imgSrc.lastIndexOf(".")) ?? generics.logoUrl;
-const webpSrc = fs.existsSync(`public${img}.webp`) ? `${img}.webp` : null;
+const { href, imgSrc, title, eventDate } = Astro.props
+const img = imgSrc.substring(0, imgSrc.lastIndexOf('.')) ?? generics.logoUrl
+const webpSrc = fs.existsSync(`public${img}.webp`) ? `${img}.webp` : null
 ---
 
 <style>
