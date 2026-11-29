@@ -1,11 +1,12 @@
 ---
-import fs from 'node:fs'
+import fs from "node:fs";
 
-import { generics } from 'data/generics'
+import { generics } from "data/generics";
+import { dates } from "@utils/dates";
 
-const { href, imgSrc, title } = Astro.props
-const img = imgSrc.substring(0, imgSrc.lastIndexOf('.')) ?? generics.logoUrl
-const webpSrc = fs.existsSync(`public${img}.webp`) ? `${img}.webp` : null
+const { href, imgSrc, title, eventDate } = Astro.props;
+const img = imgSrc.substring(0, imgSrc.lastIndexOf(".")) ?? generics.logoUrl;
+const webpSrc = fs.existsSync(`public${img}.webp`) ? `${img}.webp` : null;
 ---
 
 <style>
@@ -47,13 +48,34 @@ const webpSrc = fs.existsSync(`public${img}.webp`) ? `${img}.webp` : null
   }
   .feature-card__title {
     font-family: var(--theme-font-family-sans);
+    margin-bottom: 0;
+  }
+
+  .feature-card__title-wrapper {
+    margin-bottom: 1rem;
+  }
+  .feature-card-date {
+    text-align: center;
+    margin: 0;
+    font-style: italic;
+    color: var(--theme-on-surface-1);
+    border-radius: 0.25rem;
+    font-size: 0.875rem;
+    font-weight: 200;
   }
 </style>
 
 <div class="feature-card__card">
   <a class="feature-card__link" href={href}>
     <div class="featured-card__content">
-      <h3 class="feature-card__title">{title}</h3>
+      <div class="feature-card__title-wrapper">
+        <h3 class="feature-card__title">{title}</h3>
+        {eventDate && (
+          <p class="feature-card-date">
+            {dates.format(eventDate, "DD MMMM YYYY")}
+          </p>
+        )}
+      </div>
       <!-- I would like to swap this out with Astro's Image integration soon but was having some issues with it at the moment so we're going old school here. -->
       <picture>
         {webpSrc && <source srcset={webpSrc} type="image/webp" />}
